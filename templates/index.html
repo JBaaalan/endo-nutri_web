@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Endo-Nutri Explorer</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+  <div class="container py-5">
+
+    <h1 class="mb-3">Endo-Nutri Explorer</h1>
+    <a href="/doctors" class="btn btn-outline-primary btn-sm mb-3">Our doctors</a>
+<a href="/about" class="btn btn-outline-secondary btn-sm mb-3">About / Help</a>
+    <p class="lead">
+      Clinical database for an endocrinology and nutrition clinic, enriched with
+      chemical data from <strong>PubChem</strong> and pharmacological data from <strong>ChEMBL</strong>.
+    </p>
+
+    <!-- Statistics -->
+    <div class="row text-center my-4">
+      <div class="col"><h2>{{ stats.hospital }}</h2>Hospitals</div>
+      <div class="col"><h2>{{ stats.endocrinologist + stats.nutritionist }}</h2>Doctors</div>
+      <div class="col"><h2>{{ stats.patient }}</h2>Patients</div>
+      <div class="col"><h2>{{ stats.medication }}</h2>Drugs</div>
+      <div class="col"><h2>{{ stats.target }}</h2>Targets</div>
+    </div>
+
+    <!-- Search -->
+         <form action="/search" method="get" class="d-flex gap-2">
+      <select name="by" class="form-select" style="max-width: 180px">
+        <option value="diagnosis">Diagnosis</option>
+        <option value="city">City</option>
+      </select>
+      <input name="q" class="form-control" placeholder="e.g. Diabetes, thyroid, Madrid, Salamanca">
+      <button class="btn btn-primary">Go</button>
+    </form>
+
+  </div>
+</body>
+</html>
