@@ -12,6 +12,7 @@ nutritionists, patients and their medications. Drug data is enriched with **PubC
 - **Results page**: results table, a bar chart (Chart.js) and links to PubChem and ChEMBL.
 - **Our doctors**: every endocrinologist and nutritionist with their hospital and number of patients.
 - **About / Help** page.
+- **RESTful URLs**: open any result page directly, e.g. `/search/city/Madrid`, plus a JSON API.
 - **REST API** returning the search results as JSON.
 
 ## Pages
@@ -22,20 +23,24 @@ nutritionists, patients and their medications. Drug data is enriched with **PubC
 | `/doctors` | All doctors |
 | `/about` | About / help / contact |
 | `/api/search?by=city&q=Madrid` | REST API (JSON) |
+| `/search/diagnosis/Diabetes` | Result page via RESTful URL |
+| `/api/search/city/Madrid` | REST API (JSON) |
 
 ## REST API
-`GET /api/search?by=<diagnosis|city>&q=<text>`
+Result pages can be opened directly by URL:
 
-Example: `http://127.0.0.1:5000/api/search?by=city&q=Madrid`
+- `GET /search/<diagnosis|city>/<text>` → HTML result page, e.g. `/search/city/Madrid`
+- `GET /api/search/<diagnosis|city>/<text>` → the same results as JSON, e.g. `/api/search/city/Salamanca`
 
 ```json
 {
   "by": "city",
-  "query": "Madrid",
-  "count": 7,
-  "results": [ { "patient": "...", "diagnosis": "...", "medication": "...", "pubchem_cid": 0 } ]
+  "query": "Salamanca",
+  "count": 2,
+  "results": [ { "patient": "...", "diagnosis": "Obesity", "doctor": "...", "city": "Salamanca" } ]
 }
 ```
+Any other value than `diagnosis` or `city` returns 404.
 
 ## Installation
 Requirements: Python 3, MySQL 8.

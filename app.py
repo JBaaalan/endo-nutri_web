@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request 
+from flask import Flask, render_template, request, jsonify, abort 
 import mysql.connector
 from collections import Counter
 from config import DB_CONFIG
@@ -20,13 +20,9 @@ def home():
     conn.close()
     return render_template("index.html", stats=stats) 
 
-@app.route("/search")
-def search():
-    q = request.args.get("q", "").strip()
-    by = request.args.get("by", "diagnosis")          # "diagnosis" or "city"
+def run_search(by, q):
+    """Run the SQL search. Shared by every search route."""
     column = "h.city" if by == "city" else "pa.diagnosis"
-    like = f"%{q}%"
-
     conn = get_db()
     cur = conn.cursor(dictionary=True)
     cur.execute(f"""
@@ -40,18 +36,47 @@ def search():
         LEFT JOIN medication m      ON m.medication_id = pr.medication_id
         WHERE {column} LIKE %s
         ORDER BY pa.full_name
-    """, (like,))
+    """, (f"%{q}%",))
     rows = cur.fetchall()
     conn.close()
+    return rows
 
+
+def results_page(by, q):
+    """Build the HTML result page (table + chart)."""
+    rows = run_search(by, q)
     # Chart: searching a diagnosis -> patients per city; searching a city -> patients per diagnosis
     group = "diagnosis" if by == "city" else "city"
     unique_patients = {(r["patient"], r[group]) for r in rows}   # each patient counted once
     counts = Counter(value for _, value in unique_patients)
     chart_title = "Patients per diagnosis" if by == "city" else "Patients per city"
-
     return render_template("results.html", q=q, by=by, rows=rows, chart_title=chart_title,
                            chart_labels=list(counts.keys()), chart_values=list(counts.values()))
+
+
+@app.route("/search")
+def search():
+    """Search from the form on the home page: /search?by=city&q=Madrid"""
+    q = request.args.get("q", "").strip()
+    by = request.args.get("by", "diagnosis")
+    return results_page(by, q)
+
+
+@app.route("/search/<by>/<q>")
+def search_url(by, q):
+    """RESTful URL: /search/city/Madrid or /search/diagnosis/Diabetes"""
+    if by not in ("diagnosis", "city"):
+        abort(404)
+    return results_page(by, q)
+
+
+@app.route("/api/search/<by>/<q>")
+def api_search(by, q):
+    """REST API returning JSON: /api/search/city/Madrid"""
+    if by not in ("diagnosis", "city"):
+        abort(404)
+    rows = run_search(by, q)
+    return jsonify(by=by, query=q, count=len(rows), results=rows)
 
 @app.route("/doctors")
 def doctors():
