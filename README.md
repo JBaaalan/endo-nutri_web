@@ -13,7 +13,6 @@ nutritionists, patients and their medications. Drug data is enriched with **PubC
 - **Our doctors**: every endocrinologist and nutritionist with their hospital and number of patients.
 - **About / Help** page.
 - **RESTful URLs**: open any result page directly, e.g. `/search/city/Madrid`, plus a JSON API.
-- **REST API** returning the search results as JSON.
 
 ## Pages
 | URL | Description |
@@ -22,7 +21,6 @@ nutritionists, patients and their medications. Drug data is enriched with **PubC
 | `/search?by=diagnosis&q=Diabetes` | Results page |
 | `/doctors` | All doctors |
 | `/about` | About / help / contact |
-| `/api/search?by=city&q=Madrid` | REST API (JSON) |
 | `/search/diagnosis/Diabetes` | Result page via RESTful URL |
 | `/api/search/city/Madrid` | REST API (JSON) |
 
@@ -65,8 +63,9 @@ Requirements: Python 3, MySQL 8.
    Open http://127.0.0.1:5000
 
 ## Database
-11 tables: `hospital`, `endocrinologist`, `nutritionist`, `patient`, `medication`, `prescription`,
-`target`, and the linking tables. The web app connects as `web_user`, which only has `SELECT`
+11 tables: `hospital`, `endocrinologist`, `nutritionist`, `patient`, `appointment`, `medical_test`,
+`treatment`, `prescription`, `medication`, `target` and the link table `medication_target`.
+The web app connects as `web_user`, which only has `SELECT`
 permission (least privilege). `config.py` holds the password and is excluded from Git.
 
 ## Technologies
