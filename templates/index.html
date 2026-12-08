@@ -8,9 +8,14 @@
 <body class="bg-light">
   <div class="container py-5">
 
-    <h1 class="mb-3">Endo-Nutri Explorer</h1>
-    <a href="/doctors" class="btn btn-outline-primary btn-sm mb-3">Our doctors</a>
-<a href="/about" class="btn btn-outline-secondary btn-sm mb-3">About / Help</a>
+    <div class="d-flex align-items-center gap-4 mb-3">
+      <img src="{{ url_for('static', filename='logo_transparent.png') }}" alt="Endo-Nutri logo" height="140">
+      <div>
+        <h1 class="mb-3">Endo-Nutri Explorer</h1>
+        <a href="/doctors" class="btn btn-outline-primary btn-sm">Our doctors</a>
+        <a href="/about" class="btn btn-outline-secondary btn-sm">About / Help</a>
+      </div>
+    </div>
     <p class="lead">
       Clinical database for an endocrinology and nutrition clinic, enriched with
       chemical data from <strong>PubChem</strong> and pharmacological data from <strong>ChEMBL</strong>.
@@ -26,7 +31,7 @@
     </div>
 
     <!-- Search -->
-         <form action="/search" method="get" class="d-flex gap-2">
+    <form action="/search" method="get" class="d-flex gap-2">
       <select name="by" class="form-select" style="max-width: 180px">
         <option value="diagnosis">Diagnosis</option>
         <option value="city">City</option>

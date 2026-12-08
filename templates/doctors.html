@@ -7,7 +7,10 @@
 </head>
 <body class="bg-light">
   <div class="container py-5">
-    <a href="/">&larr; Back to home</a>
+    <a href="/" class="d-inline-flex align-items-center gap-2 text-decoration-none">
+      <img src="{{ url_for('static', filename='logo_transparent.png') }}" alt="Endo-Nutri logo" height="60">
+      <span>&larr; Back to home</span>
+    </a>
     <h1 class="my-3">Our doctors</h1>
 
     <table class="table table-striped bg-white">
