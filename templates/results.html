@@ -1,65 +1,61 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>Results – Endo-Nutri Explorer</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-</head>
-<body class="bg-light">
-  <div class="container py-5">
-    <a href="/" class="d-inline-flex align-items-center gap-2 text-decoration-none">
-      <img src="{{ url_for('static', filename='logo_transparent.png') }}" alt="Endo-Nutri logo" height="60">
-      <span>&larr; Back to home</span>
-    </a>
-    <h1 class="my-3">Patients with {{ by }} "{{ q }}"</h1>
-    <p>{{ rows|length }} result(s)</p>
+{% extends "base.html" %}
 
-    {% if rows %}
-    <table class="table table-striped bg-white">
-      <thead>
-        <tr><th>Patient</th><th>Diagnosis</th><th>Endocrinologist</th><th>Hospital</th><th>City</th>
-            <th>Medication</th><th>Dosage</th><th>External links</th></tr>
-      </thead>
-      <tbody>
-      {% for r in rows %}
-        <tr>
-          <td>{{ r.patient }}</td>
-          <td>{{ r.diagnosis }}</td>
-          <td>{{ r.doctor }}</td>
-          <td>{{ r.hospital_name }}</td>
-          <td>{{ r.city }}</td>
-          <td>{{ r.medication or "–" }}</td>
-          <td>{{ r.dosage or "–" }}</td>
-          <td>
-            {% if r.pubchem_cid %}
-              <a href="https://pubchem.ncbi.nlm.nih.gov/compound/{{ r.pubchem_cid }}" target="_blank">PubChem</a> ·
-              <a href="https://www.ebi.ac.uk/chembl/explore/compound/{{ r.medication_chembl_id }}" target="_blank">ChEMBL</a>
-            {% endif %}
-          </td>
-        </tr>
-      {% endfor %}
-      </tbody>
-    </table>
+{% block title %}Results – Endo-Nutri Explorer{% endblock %}
 
-    <h4 class="mt-5">{{ chart_title }}</h4>
-    <div style="max-width: 500px">
-      <canvas id="chart" data-labels='{{ chart_labels|tojson }}' data-values='{{ chart_values|tojson }}'></canvas>
-    </div>
-    <script>
-      const canvas = document.getElementById("chart");
-      new Chart(canvas, {
-        type: "bar",
-        data: {
-          labels: JSON.parse(canvas.dataset.labels),
-          datasets: [{ label: "Patients", data: JSON.parse(canvas.dataset.values) }]
-        },
-        options: { scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
-      });
-    </script>
-    {% else %}
-      <div class="alert alert-warning">No results. Try the diagnosis "Diabetes" or "thyroid", or the city "Madrid" or "Salamanca".</div>
-    {% endif %}
+{% block content %}
+  <a href="{{ url_for('home') }}">&larr; New search</a>
+  <h1 class="my-3">Patients with {{ by }} "{{ q }}"</h1>
+  <p>{{ rows|length }} result(s)</p>
+
+  {% if rows %}
+  <table class="table table-striped bg-white">
+    <thead>
+      <tr><th>Patient</th><th>Diagnosis</th><th>Endocrinologist</th><th>Hospital</th><th>City</th>
+          <th>Medication</th><th>Dosage</th><th>External links</th></tr>
+    </thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td>{{ r.patient }}</td>
+        <td>{{ r.diagnosis }}</td>
+        <td>{{ r.doctor }}</td>
+        <td>{{ r.hospital_name }}</td>
+        <td>{{ r.city }}</td>
+        <td>{{ r.medication or "–" }}</td>
+        <td>{{ r.dosage or "–" }}</td>
+        <td>
+          {% if r.pubchem_cid %}
+            <a href="https://pubchem.ncbi.nlm.nih.gov/compound/{{ r.pubchem_cid }}" target="_blank">PubChem</a> ·
+            <a href="https://www.ebi.ac.uk/chembl/explore/compound/{{ r.medication_chembl_id }}" target="_blank">ChEMBL</a>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+  <h4 class="mt-5">{{ chart_title }}</h4>
+  <div class="col-md-6">
+    <canvas id="chart" data-labels='{{ chart_labels|tojson }}' data-values='{{ chart_values|tojson }}'></canvas>
   </div>
-</body>
-</html>
+  {% else %}
+    <div class="alert alert-warning">No results. Try the diagnosis "Diabetes" or "thyroid", or the city "Madrid" or "Salamanca".</div>
+  {% endif %}
+{% endblock %}
+
+{% block scripts %}
+  {% if rows %}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    const canvas = document.getElementById("chart");
+    new Chart(canvas, {
+      type: "bar",
+      data: {
+        labels: JSON.parse(canvas.dataset.labels),
+        datasets: [{ label: "Patients", data: JSON.parse(canvas.dataset.values) }]
+      },
+      options: { scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+    });
+  </script>
+  {% endif %}
+{% endblock %}
