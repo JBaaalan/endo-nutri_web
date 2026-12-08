@@ -81,6 +81,18 @@ h1, h2, h3, h4 {
   font-size: 0.8rem;
 }
 
+/* ---------- Cards (drug detail page) ---------- */
+.card-en {
+  border: 0;
+  border-top: 4px solid var(--en-sky);
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 8px rgba(13, 8, 97, 0.06);
+}
+
+.card-en img {
+  max-height: 220px;
+}
+
 /* ---------- Buttons ---------- */
 .btn-primary {
   --bs-btn-bg: var(--en-blue);

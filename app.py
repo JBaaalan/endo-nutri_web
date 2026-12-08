@@ -28,7 +28,7 @@ def run_search(by, q):
     cur.execute(f"""
         SELECT pa.full_name AS patient, pa.diagnosis, e.full_name AS doctor,
                h.hospital_name, h.city,
-               m.name AS medication, pr.dosage, m.pubchem_cid, m.medication_chembl_id
+               m.medication_id, m.name AS medication, pr.dosage, m.pubchem_cid, m.medication_chembl_id
         FROM patient pa
         LEFT JOIN endocrinologist e ON e.endocrinologist_id = pa.endocrinologist_id
         LEFT JOIN hospital h        ON h.hospital_id = e.hospital_id
@@ -77,6 +77,57 @@ def api_search(by, q):
         abort(404)
     rows = run_search(by, q)
     return jsonify(by=by, query=q, count=len(rows), results=rows)
+
+
+def get_drug(medication_id):
+    """Return one drug with its ChEMBL targets and the patients taking it (None if not found)."""
+    conn = get_db()
+    cur = conn.cursor(dictionary=True)
+    cur.execute("SELECT * FROM medication WHERE medication_id = %s", (medication_id,))
+    drug = cur.fetchone()
+    if drug is None:
+        conn.close()
+        return None
+    cur.execute("""
+        SELECT t.target_chembl_id, t.target_name, t.target_type, t.organism,
+               mt.action_type, mt.mechanism_of_action
+        FROM medication_target mt
+        JOIN target t ON t.target_chembl_id = mt.target_chembl_id
+        WHERE mt.medication_id = %s
+        ORDER BY t.target_name
+    """, (medication_id,))
+    drug["targets"] = cur.fetchall()
+    cur.execute("""
+        SELECT pa.full_name AS patient, pa.diagnosis, pr.dosage,
+               e.full_name AS doctor, h.hospital_name, h.city
+        FROM prescription pr
+        JOIN patient pa             ON pa.patient_id = pr.patient_id
+        LEFT JOIN endocrinologist e ON e.endocrinologist_id = pa.endocrinologist_id
+        LEFT JOIN hospital h        ON h.hospital_id = e.hospital_id
+        WHERE pr.medication_id = %s
+        ORDER BY pa.full_name
+    """, (medication_id,))
+    drug["patients"] = cur.fetchall()
+    conn.close()
+    return drug
+
+
+@app.route("/drug/<int:medication_id>")
+def drug_page(medication_id):
+    """Detail page for one drug: chemistry, ChEMBL targets and patients."""
+    drug = get_drug(medication_id)
+    if drug is None:
+        abort(404)
+    return render_template("drug.html", drug=drug)
+
+
+@app.route("/api/drug/<int:medication_id>")
+def api_drug(medication_id):
+    """REST API: the same drug details as JSON."""
+    drug = get_drug(medication_id)
+    if drug is None:
+        abort(404)
+    return jsonify(drug)
 
 @app.route("/doctors")
 def doctors():

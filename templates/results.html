@@ -21,7 +21,11 @@
         <td>{{ r.doctor }}</td>
         <td>{{ r.hospital_name }}</td>
         <td>{{ r.city }}</td>
-        <td>{{ r.medication or "–" }}</td>
+        <td>
+          {% if r.medication_id %}
+            <a href="{{ url_for('drug_page', medication_id=r.medication_id) }}">{{ r.medication }}</a>
+          {% else %}–{% endif %}
+        </td>
         <td>{{ r.dosage or "–" }}</td>
         <td>
           {% if r.pubchem_cid %}

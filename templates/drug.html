@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}{{ drug.name }} – Endo-Nutri Explorer{% endblock %}
+
+{% block content %}
+  <a href="javascript:history.back()">&larr; Back</a>
+  <h1 class="my-3">{{ drug.name }}</h1>
+
+  <!-- Chemistry: structure from PubChem + data stored in our database -->
+  <div class="row g-4 mb-4">
+    <div class="col-md-4">
+      <div class="card card-en h-100 text-center p-3">
+        <img src="https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/{{ drug.pubchem_cid }}/PNG"
+             alt="2D structure of {{ drug.name }}" class="img-fluid mx-auto">
+        <small class="text-muted mt-2">2D structure · source: PubChem</small>
+      </div>
+    </div>
+    <div class="col-md-8">
+      <div class="card card-en h-100 p-3">
+        <h4>Chemical data</h4>
+        <table class="table table-sm mb-0">
+          <tr><th>Molecular formula</th><td>{{ drug.molecular_formula }}</td></tr>
+          <tr><th>Molecular weight</th><td>{{ drug.molecular_weight }} g/mol</td></tr>
+          <tr><th>InChIKey</th><td><code>{{ drug.inchikey }}</code></td></tr>
+          <tr><th>PubChem CID</th>
+              <td><a href="https://pubchem.ncbi.nlm.nih.gov/compound/{{ drug.pubchem_cid }}" target="_blank">{{ drug.pubchem_cid }}</a></td></tr>
+          <tr><th>ChEMBL ID</th>
+              <td><a href="https://www.ebi.ac.uk/chembl/explore/compound/{{ drug.medication_chembl_id }}" target="_blank">{{ drug.medication_chembl_id }}</a></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Targets from ChEMBL -->
+  <h4 class="mt-4">Molecular targets <small class="text-muted fs-6">(ChEMBL)</small></h4>
+  <table class="table table-hover table-en bg-white align-middle">
+    <thead>
+      <tr><th>Target</th><th>Type</th><th>Organism</th><th>Action</th><th>Mechanism of action</th></tr>
+    </thead>
+    <tbody>
+    {% for t in drug.targets %}
+      <tr>
+        <td><a href="https://www.ebi.ac.uk/chembl/explore/target/{{ t.target_chembl_id }}" target="_blank">{{ t.target_name }}</a></td>
+        <td>{{ t.target_type }}</td>
+        <td><em>{{ t.organism }}</em></td>
+        <td><span class="badge text-bg-primary">{{ t.action_type }}</span></td>
+        <td>{{ t.mechanism_of_action }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="5" class="text-muted">No targets stored for this drug.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+  <!-- Patients in our database taking this drug -->
+  <h4 class="mt-4">Patients taking {{ drug.name }}</h4>
+  <table class="table table-hover table-en bg-white align-middle">
+    <thead>
+      <tr><th>Patient</th><th>Diagnosis</th><th>Dosage</th><th>Endocrinologist</th><th>Hospital</th><th>City</th></tr>
+    </thead>
+    <tbody>
+    {% for p in drug.patients %}
+      <tr>
+        <td>{{ p.patient }}</td>
+        <td>{{ p.diagnosis }}</td>
+        <td>{{ p.dosage or "–" }}</td>
+        <td>{{ p.doctor or "–" }}</td>
+        <td>{{ p.hospital_name or "–" }}</td>
+        <td>{{ p.city or "–" }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="text-muted">No patients take this drug.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+  <p class="small text-muted mt-3">
+    Also available as JSON: <a href="{{ url_for('api_drug', medication_id=drug.medication_id) }}">/api/drug/{{ drug.medication_id }}</a>
+  </p>
+{% endblock %}
