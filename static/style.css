@@ -1,0 +1,110 @@
+/* ==========================================================
+   Endo-Nutri Explorer – custom styles
+   Colours taken from the Endo-Nutri logo
+   ========================================================== */
+
+:root {
+  --en-navy: #0D0861;      /* circle and text of the logo */
+  --en-blue: #3024F4;      /* back arms and legs */
+  --en-sky: #5496F7;       /* body of the figure */
+  --en-sky-light: #EAF2FE;
+  --en-bg: #F5F7FC;
+
+  /* Bootstrap uses these variables for links and focus colours */
+  --bs-link-color-rgb: 48, 36, 244;
+  --bs-link-hover-color-rgb: 13, 8, 97;
+}
+
+body {
+  background-color: var(--en-bg);
+}
+
+h1, h2, h3, h4 {
+  color: var(--en-navy);
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  border-bottom: 3px solid var(--en-sky) !important;
+}
+
+.navbar-brand span {
+  color: var(--en-navy);
+}
+
+.navbar .nav-link {
+  color: var(--en-navy);
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: var(--en-blue);
+  border-bottom-color: var(--en-blue);
+}
+
+/* ---------- Home: hero ---------- */
+.hero {
+  background: linear-gradient(135deg, #FFFFFF 0%, var(--en-sky-light) 100%);
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow: 0 2px 12px rgba(13, 8, 97, 0.08);
+}
+
+/* ---------- Home: statistic cards ---------- */
+.stat-card {
+  background: #FFFFFF;
+  border-radius: 0.75rem;
+  border-top: 4px solid var(--en-sky);
+  padding: 1.25rem 0.5rem;
+  box-shadow: 0 2px 8px rgba(13, 8, 97, 0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(13, 8, 97, 0.15);
+}
+
+.stat-card .stat-number {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--en-blue);
+  line-height: 1.1;
+}
+
+.stat-card .stat-label {
+  color: #5C5F7A;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.8rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary {
+  --bs-btn-bg: var(--en-blue);
+  --bs-btn-border-color: var(--en-blue);
+  --bs-btn-hover-bg: var(--en-navy);
+  --bs-btn-hover-border-color: var(--en-navy);
+  --bs-btn-active-bg: var(--en-navy);
+}
+
+/* ---------- Tables ---------- */
+.table-en {
+  --bs-table-hover-bg: var(--en-sky-light);   /* row colour on hover (with .table-hover) */
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(13, 8, 97, 0.06);
+}
+
+.table-en thead th {
+  background-color: var(--en-navy);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  border-top: 3px solid var(--en-sky) !important;
+}

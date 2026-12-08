@@ -43,14 +43,14 @@ def run_search(by, q):
 
 
 def results_page(by, q):
-    """Build the HTML result page (table + chart)."""
+    """Build the HTML result page (table, plus a chart for city searches)."""
     rows = run_search(by, q)
-    # Chart: searching a diagnosis -> patients per city; searching a city -> patients per diagnosis
-    group = "diagnosis" if by == "city" else "city"
-    unique_patients = {(r["patient"], r[group]) for r in rows}   # each patient counted once
-    counts = Counter(value for _, value in unique_patients)
-    chart_title = "Patients per diagnosis" if by == "city" else "Patients per city"
-    return render_template("results.html", q=q, by=by, rows=rows, chart_title=chart_title,
+    counts = Counter()
+    if by == "city":
+        # Chart: patients per diagnosis in that city (each patient counted once)
+        unique_patients = {(r["patient"], r["diagnosis"]) for r in rows}
+        counts = Counter(diagnosis for _, diagnosis in unique_patients)
+    return render_template("results.html", q=q, by=by, rows=rows,
                            chart_labels=list(counts.keys()), chart_values=list(counts.values()))
 
 

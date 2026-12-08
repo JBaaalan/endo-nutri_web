@@ -1,33 +1,42 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <div class="d-flex align-items-center gap-4 mb-3">
-    <img src="{{ url_for('static', filename='logo_transparent.png') }}" alt="Endo-Nutri logo" height="140">
-    <div>
-      <h1>Endo-Nutri Explorer</h1>
-      <p class="lead mb-0">
-        Clinical database for an endocrinology and nutrition clinic, enriched with
-        chemical data from <strong>PubChem</strong> and pharmacological data from <strong>ChEMBL</strong>.
-      </p>
+  <!-- Hero: logo, title, description and search -->
+  <section class="hero mb-4">
+    <div class="d-flex align-items-center gap-4 mb-4">
+      <img src="{{ url_for('static', filename='logo_transparent.png') }}" alt="Endo-Nutri logo" height="140">
+      <div>
+        <h1>Endo-Nutri Explorer</h1>
+        <p class="lead mb-0">
+          Clinical database for an endocrinology and nutrition clinic, enriched with
+          chemical data from <strong>PubChem</strong> and pharmacological data from <strong>ChEMBL</strong>.
+        </p>
+      </div>
     </div>
-  </div>
+
+    <form action="{{ url_for('search') }}" method="get" class="d-flex gap-2">
+      <select name="by" class="form-select w-auto">
+        <option value="diagnosis">Diagnosis</option>
+        <option value="city">City</option>
+      </select>
+      <input name="q" class="form-control" placeholder="e.g. Diabetes, thyroid, Madrid, Salamanca">
+      <button class="btn btn-primary px-4">Go</button>
+    </form>
+  </section>
 
   <!-- Statistics -->
-  <div class="row text-center my-4">
-    <div class="col"><h2>{{ stats.hospital }}</h2>Hospitals</div>
-    <div class="col"><h2>{{ stats.endocrinologist + stats.nutritionist }}</h2>Doctors</div>
-    <div class="col"><h2>{{ stats.patient }}</h2>Patients</div>
-    <div class="col"><h2>{{ stats.medication }}</h2>Drugs</div>
-    <div class="col"><h2>{{ stats.target }}</h2>Targets</div>
+  <div class="row row-cols-2 row-cols-md-5 g-3 text-center">
+    {% for label, value in [("Hospitals", stats.hospital),
+                            ("Doctors", stats.endocrinologist + stats.nutritionist),
+                            ("Patients", stats.patient),
+                            ("Drugs", stats.medication),
+                            ("Targets", stats.target)] %}
+    <div class="col">
+      <div class="stat-card">
+        <div class="stat-number">{{ value }}</div>
+        <div class="stat-label">{{ label }}</div>
+      </div>
+    </div>
+    {% endfor %}
   </div>
-
-  <!-- Search -->
-  <form action="{{ url_for('search') }}" method="get" class="d-flex gap-2">
-    <select name="by" class="form-select w-auto">
-      <option value="diagnosis">Diagnosis</option>
-      <option value="city">City</option>
-    </select>
-    <input name="q" class="form-control" placeholder="e.g. Diabetes, thyroid, Madrid, Salamanca">
-    <button class="btn btn-primary">Go</button>
-  </form>
 {% endblock %}
