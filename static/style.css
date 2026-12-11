@@ -116,6 +116,19 @@ h1, h2, h3, h4 {
   font-weight: 600;
 }
 
+/* Sortable tables (see static/js/tables.js) */
+table.sortable thead th {
+  cursor: pointer;
+  user-select: none;
+}
+
+table.sortable thead th:hover {
+  background-color: var(--en-blue);
+}
+
+table.sortable thead th[data-order="asc"]::after  { content: " ▲"; font-size: 0.7em; }
+table.sortable thead th[data-order="desc"]::after { content: " ▼"; font-size: 0.7em; }
+
 /* ---------- Footer ---------- */
 footer {
   border-top: 3px solid var(--en-sky) !important;
