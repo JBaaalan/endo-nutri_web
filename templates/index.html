@@ -24,19 +24,51 @@
     </form>
   </section>
 
-  <!-- Statistics -->
-  <div class="row row-cols-2 row-cols-md-5 g-3 text-center">
-    {% for label, value in [("Hospitals", stats.hospital),
-                            ("Doctors", stats.endocrinologist + stats.nutritionist),
-                            ("Patients", stats.patient),
-                            ("Drugs", stats.medication),
-                            ("Targets", stats.target)] %}
-    <div class="col">
-      <div class="stat-card">
-        <div class="stat-number">{{ value }}</div>
-        <div class="stat-label">{{ label }}</div>
-      </div>
+  <!-- Photo carousel: fade transition every 6 s (Bootstrap), slow zoom on the photo (style.css).
+       Photos (Unsplash License) are in static/img/; "position" chooses which part of the photo is shown. -->
+  {% set slides = [
+       ("hero-1.jpg", "center 75%", "Your health is our priority",
+        "Endocrinologists and nutritionists working together in four hospitals."),
+       ("hero-2.jpg", "center 55%", "Caring for you and your family",
+        "Personalised care for diabetes, thyroid and metabolic conditions."),
+     ] %}
+  <div id="heroCarousel" class="carousel slide carousel-fade hero-carousel"
+       data-bs-ride="carousel" data-bs-interval="6000">
+    <div class="carousel-indicators">
+      {% for _ in slides %}
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="{{ loop.index0 }}"
+              {% if loop.first %}class="active" aria-current="true"{% endif %}
+              aria-label="Slide {{ loop.index }}"></button>
+      {% endfor %}
     </div>
-    {% endfor %}
+    <div class="carousel-inner">
+      {% for image, position, title, text in slides %}
+      <div class="carousel-item {% if loop.first %}active{% endif %}">
+        <div class="slide-photo"
+             style="--photo: url('{{ url_for('static', filename='img/' ~ image) }}'); background-position: {{ position }}"></div>
+        <div class="carousel-caption">
+          <h2>{{ title }}</h2>
+          <p>{{ text }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
   </div>
+
+  <!-- Statistics of the database (required on the home page), kept as one discreet line -->
+  <p class="stats-line">
+    <strong>{{ stats.hospital }}</strong> hospitals ·
+    <strong>{{ stats.endocrinologist + stats.nutritionist }}</strong> doctors ·
+    <strong>{{ stats.patient }}</strong> patients ·
+    <strong>{{ stats.medication }}</strong> drugs ·
+    <strong>{{ stats.target }}</strong> molecular targets
+  </p>
 {% endblock %}

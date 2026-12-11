@@ -52,33 +52,82 @@ h1, h2, h3, h4 {
   box-shadow: 0 2px 12px rgba(13, 8, 97, 0.08);
 }
 
-/* ---------- Home: statistic cards ---------- */
-.stat-card {
-  background: #FFFFFF;
-  border-radius: 0.75rem;
-  border-top: 4px solid var(--en-sky);
-  padding: 1.25rem 0.5rem;
-  box-shadow: 0 2px 8px rgba(13, 8, 97, 0.06);
-  transition: transform 0.2s, box-shadow 0.2s;
+/* ---------- Home: photo carousel ---------- */
+.hero-carousel {
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(13, 8, 97, 0.15);
 }
 
-.stat-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 6px 16px rgba(13, 8, 97, 0.15);
+.hero-carousel .carousel-item {
+  height: 380px;
+  /* fallback when a photo is missing: the brand gradient */
+  background: linear-gradient(135deg, var(--en-navy) 0%, var(--en-blue) 60%, var(--en-sky) 100%);
 }
 
-.stat-card .stat-number {
-  font-size: 2.25rem;
+.slide-photo {
+  position: absolute;
+  inset: 0;
+  background-image: var(--photo);   /* set per slide in index.html */
+  background-size: cover;
+  background-position: center;
+}
+
+/* slow "Ken Burns" zoom on the visible slide */
+.carousel-item.active .slide-photo {
+  animation: slow-zoom 7s ease-out forwards;
+}
+
+@keyframes slow-zoom {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+/* dark gradient at the bottom so the white text is always readable */
+.hero-carousel .carousel-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(13, 8, 97, 0.80) 0%, rgba(13, 8, 97, 0.15) 55%, transparent 100%);
+}
+
+.hero-carousel .carousel-caption {
+  z-index: 2;
+  bottom: 2.5rem;
+  text-align: left;
+}
+
+.hero-carousel .carousel-caption h2 {
+  color: #FFFFFF;
   font-weight: 700;
-  color: var(--en-blue);
-  line-height: 1.1;
+  font-size: 2.2rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 
-.stat-card .stat-label {
+.hero-carousel .carousel-caption p {
+  font-size: 1.15rem;
+  margin-bottom: 0;
+}
+
+.hero-carousel .carousel-indicators {
+  z-index: 3;
+}
+
+/* respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  .carousel-item.active .slide-photo { animation: none; }
+}
+
+/* ---------- Home: statistics line ---------- */
+.stats-line {
+  text-align: center;
   color: #5C5F7A;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-size: 0.8rem;
+  margin: 1rem 0 0;
+}
+
+.stats-line strong {
+  color: var(--en-blue);
+  font-size: 1.1rem;
 }
 
 /* ---------- Cards (drug detail page) ---------- */
