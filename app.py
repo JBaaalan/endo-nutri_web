@@ -21,9 +21,28 @@ def get_stats():
     conn.close()
     return stats
 
+# Background photos (static/img/, credits on the About page): file and which part of the photo to show
+BACKGROUNDS = [("hero-1.jpg", "center 70%"), ("hero-7.jpg", "center 30%"), ("hero-3.jpg", "center 35%"),
+               ("hero-6.jpg", "center 45%"), ("hero-4.jpg", "center 30%"), ("hero-8.jpg", "center 45%"),
+               ("hero-5.jpg", "center 50%"), ("hero-2.jpg", "center 50%")]
+
+# Home page slideshow: photo + tagline shown on top of it
+HOME_SLIDES = [
+    ("hero-1.jpg", "center 70%", "Your health is our priority",
+     "Four hospitals in Madrid, Salamanca and Barcelona."),
+    ("hero-3.jpg", "center 35%", "Expert teams, by your side",
+     "Endocrinologists and nutritionists working together."),
+    ("hero-7.jpg", "center 30%", "We are with you, every step of the way",
+     "Personalised care for diabetes, thyroid and metabolic conditions."),
+    ("hero-5.jpg", "center 50%", "Your health, well organised",
+     "Appointments, tests and prescriptions in one place."),
+    ("hero-2.jpg", "center 50%", "Caring for you and your family",
+     "Healthy habits start at home."),
+]
+
 @app.route("/")
 def home():
-    return render_template("index.html")
+    return render_template("index.html", slides=HOME_SLIDES)
 
 def run_search(by, q):
     """Run the SQL search. Shared by every search route."""
@@ -56,7 +75,7 @@ def results_page(by, q):
         # Chart: patients per diagnosis in that city (each patient counted once)
         unique_patients = {(r["patient"], r["diagnosis"]) for r in rows}
         counts = Counter(diagnosis for _, diagnosis in unique_patients)
-    return render_template("results.html", q=q, by=by, rows=rows,
+    return render_template("results.html", q=q, by=by, rows=rows, backgrounds=BACKGROUNDS,
                            chart_labels=list(counts.keys()), chart_values=list(counts.values()))
 
 

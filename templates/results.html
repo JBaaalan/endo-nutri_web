@@ -3,11 +3,10 @@
 {% block title %}Results – Endo-Nutri Explorer{% endblock %}
 
 {% block content %}
-  <!-- Photo banner: the script at the bottom shows a different photo on every search -->
+  <!-- Photo banner: the script at the bottom shows a different photo on every search
+       (the list is BACKGROUNDS in app.py) -->
   <section class="results-banner" data-photo-dir="{{ url_for('static', filename='img/') }}"
-           data-photos='[["hero-1.jpg", "center 75%"], ["hero-7.jpg", "center 25%"], ["hero-3.jpg", "center 30%"],
-                         ["hero-6.jpg", "center 40%"], ["hero-4.jpg", "center 20%"], ["hero-8.jpg", "center 45%"],
-                         ["hero-5.jpg", "center 50%"], ["hero-2.jpg", "center 55%"]]'>
+           data-photos='{{ backgrounds|tojson }}'>
     <a href="{{ url_for('home') }}">&larr; New search</a>
     <h1>Patients with {{ by }} "{{ q }}"</h1>
     <p class="mb-0">{{ rows|length }} result(s)</p>

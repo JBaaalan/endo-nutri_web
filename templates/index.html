@@ -1,10 +1,23 @@
 {% extends "base.html" %}
 
+{% block background %}
+  <!-- Full-screen background slideshow (photos and taglines come from HOME_SLIDES in app.py).
+       The script at the bottom cross-fades to the next photo every 6 seconds. -->
+  <div class="page-bg">
+    {% for image, position, title, text in slides %}
+    <div class="bg-photo {% if loop.first %}active{% endif %}"
+         style="background-image: url('{{ url_for('static', filename='img/' ~ image) }}'); background-position: {{ position }}"></div>
+    {% endfor %}
+  </div>
+{% endblock %}
+
+{% block main_class %}d-flex flex-column justify-content-center{% endblock %}
+
 {% block content %}
-  <!-- Hero: logo, title, description and search -->
-  <section class="hero mb-4">
+  <!-- Search card: logo, title, description and search form -->
+  <section class="hero glass mx-auto">
     <div class="d-flex align-items-center gap-4 mb-4">
-      <img src="{{ url_for('static', filename='logo_transparent.png') }}" alt="Endo-Nutri logo" height="140">
+      <img src="{{ url_for('static', filename='logo_transparent.png') }}" alt="Endo-Nutri logo" height="120">
       <div>
         <h1>Endo-Nutri Explorer</h1>
         <p class="lead mb-0">
@@ -24,49 +37,44 @@
     </form>
   </section>
 
-  <!-- Photo carousel: fade transition every 6 s (Bootstrap), slow zoom on the photo (style.css).
-       Photos (Unsplash and Magnific, credits on the About page) are in static/img/;
-       "position" chooses which part of the photo is shown. -->
-  {% set slides = [
-       ("hero-1.jpg", "center 75%", "Your health is our priority",
-        "Four hospitals in Madrid, Salamanca and Barcelona."),
-       ("hero-3.jpg", "center 30%", "Expert teams, by your side",
-        "Endocrinologists and nutritionists working together."),
-       ("hero-4.jpg", "center 20%", "We are with you, every step of the way",
-        "Personalised care for diabetes, thyroid and metabolic conditions."),
-       ("hero-5.jpg", "center 50%", "Your health, well organised",
-        "Appointments, tests and prescriptions in one place."),
-       ("hero-2.jpg", "center 55%", "Caring for you and your family",
-        "Healthy habits start at home."),
-     ] %}
-  <div id="heroCarousel" class="carousel slide carousel-fade hero-carousel"
-       data-bs-ride="carousel" data-bs-interval="6000">
-    <div class="carousel-indicators">
-      {% for _ in slides %}
-      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="{{ loop.index0 }}"
-              {% if loop.first %}class="active" aria-current="true"{% endif %}
-              aria-label="Slide {{ loop.index }}"></button>
-      {% endfor %}
+  <!-- Tagline of the current photo, in white on top of the background -->
+  <section class="tagline mt-5">
+    {% for image, position, title, text in slides %}
+    <div class="tagline-item {% if loop.first %}active{% endif %}">
+      <h2>{{ title }}</h2>
+      <p>{{ text }}</p>
     </div>
-    <div class="carousel-inner">
-      {% for image, position, title, text in slides %}
-      <div class="carousel-item {% if loop.first %}active{% endif %}">
-        <div class="slide-photo"
-             style="--photo: url('{{ url_for('static', filename='img/' ~ image) }}'); background-position: {{ position }}"></div>
-        <div class="carousel-caption">
-          <h2>{{ title }}</h2>
-          <p>{{ text }}</p>
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
-      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-      <span class="visually-hidden">Previous</span>
-    </button>
-    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
-      <span class="carousel-control-next-icon" aria-hidden="true"></span>
-      <span class="visually-hidden">Next</span>
-    </button>
+    {% endfor %}
+  </section>
+
+  <div class="bg-dots">
+    {% for _ in slides %}
+    <button type="button" class="{% if loop.first %}active{% endif %}" aria-label="Photo {{ loop.index }}"></button>
+    {% endfor %}
   </div>
+{% endblock %}
+
+{% block scripts %}
+  <script>
+    // Background slideshow: show photo i (and its tagline and dot), next one every 6 s.
+    const photos = document.querySelectorAll(".bg-photo");
+    const taglines = document.querySelectorAll(".tagline-item");
+    const dots = document.querySelectorAll(".bg-dots button");
+    let current = 0;
+
+    function show(i) {
+      [photos, taglines, dots].forEach(list => {
+        list[current].classList.remove("active");
+        list[i].classList.add("active");
+      });
+      current = i;
+    }
+
+    let timer = setInterval(() => show((current + 1) % photos.length), 6000);
+    dots.forEach((dot, i) => dot.addEventListener("click", () => {
+      show(i);
+      clearInterval(timer);                                   // restart the 6 s count
+      timer = setInterval(() => show((current + 1) % photos.length), 6000);
+    }));
+  </script>
 {% endblock %}

@@ -11,6 +11,9 @@
 </head>
 <body class="d-flex flex-column min-vh-100">
 
+  <!-- Optional full-page background photo(s): filled by the home and results pages -->
+  {% block background %}{% endblock %}
+
   <!-- Navbar: shown on every page -->
   <nav class="navbar navbar-expand-md bg-white border-bottom shadow-sm">
     <div class="container">
@@ -36,7 +39,7 @@
   </nav>
 
   <!-- Page content: each page fills this block -->
-  <main class="container py-4 flex-grow-1">
+  <main class="container py-4 flex-grow-1 {% block main_class %}{% endblock %}">
     {% block content %}{% endblock %}
   </main>
 

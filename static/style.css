@@ -52,30 +52,26 @@ h1, h2, h3, h4 {
   box-shadow: 0 2px 12px rgba(13, 8, 97, 0.08);
 }
 
-/* ---------- Home: photo carousel ---------- */
-.hero-carousel {
-  border-radius: 1rem;
+/* ---------- Full-page background photos (home and results) ---------- */
+.page-bg {
+  position: fixed;          /* stays behind the page while scrolling */
+  inset: 0;
+  z-index: -1;
   overflow: hidden;
-  box-shadow: 0 4px 20px rgba(13, 8, 97, 0.15);
+  background: var(--en-navy);   /* shown before a photo loads */
 }
 
-.hero-carousel .carousel-item {
-  height: 380px;
-  /* fallback when a photo is missing: the brand gradient */
-  background: linear-gradient(135deg, var(--en-navy) 0%, var(--en-blue) 60%, var(--en-sky) 100%);
-}
-
-.slide-photo {
+.bg-photo {
   position: absolute;
   inset: 0;
-  background-image: var(--photo);   /* set per slide in index.html */
   background-size: cover;
-  background-position: center;
+  opacity: 0;
+  transition: opacity 1.5s ease;   /* cross-fade between photos */
 }
 
-/* slow "Ken Burns" zoom on the visible slide */
-.carousel-item.active .slide-photo {
-  animation: slow-zoom 7s ease-out forwards;
+.bg-photo.active {
+  opacity: 1;
+  animation: slow-zoom 8s ease-out forwards;   /* slow "Ken Burns" zoom */
 }
 
 @keyframes slow-zoom {
@@ -83,39 +79,77 @@ h1, h2, h3, h4 {
   to   { transform: scale(1.08); }
 }
 
-/* dark gradient at the bottom so the white text is always readable */
-.hero-carousel .carousel-item::after {
+/* navy veil over the photo so white text and cards stand out */
+.page-bg::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(13, 8, 97, 0.80) 0%, rgba(13, 8, 97, 0.15) 55%, transparent 100%);
+  background: linear-gradient(to bottom, rgba(13, 8, 97, 0.45) 0%, rgba(13, 8, 97, 0.25) 45%, rgba(13, 8, 97, 0.70) 100%);
 }
 
-.hero-carousel .carousel-caption {
-  z-index: 2;
-  bottom: 2.5rem;
-  text-align: left;
+@media (prefers-reduced-motion: reduce) {
+  .bg-photo.active { animation: none; }
 }
 
-.hero-carousel .carousel-caption h2 {
+/* frosted-glass card on top of a photo */
+.glass {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(13, 8, 97, 0.30);
+  max-width: 1000px;
+  width: 100%;
+}
+
+/* ---------- Home: tagline and dots on the photo ---------- */
+.tagline {
+  display: grid;            /* all taglines in the same spot, only the active one visible */
+  text-align: center;
+  color: #FFFFFF;
+}
+
+.tagline-item {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.tagline-item.active {
+  opacity: 1;
+  transform: none;
+}
+
+.tagline h2 {
   color: #FFFFFF;
   font-weight: 700;
-  font-size: 2.2rem;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  font-size: 2.6rem;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
 }
 
-.hero-carousel .carousel-caption p {
-  font-size: 1.15rem;
-  margin-bottom: 0;
+.tagline p {
+  font-size: 1.25rem;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
 }
 
-.hero-carousel .carousel-indicators {
-  z-index: 3;
+.bg-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
 }
 
-/* respect users who prefer less motion */
-@media (prefers-reduced-motion: reduce) {
-  .carousel-item.active .slide-photo { animation: none; }
+.bg-dots button {
+  width: 32px;
+  height: 4px;
+  border: 0;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.45);
+  transition: background 0.3s;
+}
+
+.bg-dots button.active,
+.bg-dots button:hover {
+  background: #FFFFFF;
 }
 
 /* ---------- About: "The database in numbers" cards ---------- */
