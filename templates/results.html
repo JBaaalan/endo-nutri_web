@@ -3,9 +3,15 @@
 {% block title %}Results – Endo-Nutri Explorer{% endblock %}
 
 {% block content %}
-  <a href="{{ url_for('home') }}">&larr; New search</a>
-  <h1 class="my-3">Patients with {{ by }} "{{ q }}"</h1>
-  <p>{{ rows|length }} result(s)</p>
+  <!-- Photo banner: the script at the bottom shows a different photo on every search -->
+  <section class="results-banner" data-photo-dir="{{ url_for('static', filename='img/') }}"
+           data-photos='[["hero-1.jpg", "center 75%"], ["hero-7.jpg", "center 25%"], ["hero-3.jpg", "center 30%"],
+                         ["hero-6.jpg", "center 40%"], ["hero-4.jpg", "center 20%"], ["hero-8.jpg", "center 45%"],
+                         ["hero-5.jpg", "center 50%"], ["hero-2.jpg", "center 55%"]]'>
+    <a href="{{ url_for('home') }}">&larr; New search</a>
+    <h1>Patients with {{ by }} "{{ q }}"</h1>
+    <p class="mb-0">{{ rows|length }} result(s)</p>
+  </section>
 
   {% if rows %}
   <!-- Live filter + sortable columns: see static/js/tables.js -->
@@ -56,6 +62,18 @@
 {% endblock %}
 
 {% block scripts %}
+  <script>
+    // Banner photo: take the next photo in the list on every search.
+    // localStorage remembers the last one, so two searches in a row never show the same photo.
+    const banner = document.querySelector(".results-banner");
+    const photos = JSON.parse(banner.dataset.photos);
+    const last = Number(localStorage.getItem("bannerPhoto") ?? -1);
+    const next = (last + 1) % photos.length;
+    localStorage.setItem("bannerPhoto", next);
+    const [file, position] = photos[next];
+    banner.style.setProperty("--photo", `url("${banner.dataset.photoDir}${file}")`);
+    banner.style.setProperty("--pos", position);
+  </script>
   {% if chart_labels %}
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script>

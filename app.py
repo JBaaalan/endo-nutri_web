@@ -9,16 +9,21 @@ def get_db():
     """Open a connection with the read-only web user."""
     return mysql.connector.connect(**DB_CONFIG)
 
-@app.route("/")
-def home():
+def get_stats():
+    """Number of rows in the main tables (shown on the About page)."""
     conn = get_db()
     cur = conn.cursor()
     stats = {}
-    for table in ["hospital", "endocrinologist", "nutritionist", "patient", "medication", "target"]:
+    for table in ["hospital", "endocrinologist", "nutritionist", "patient",
+                  "prescription", "medication", "target"]:   # fixed list, never user input
         cur.execute(f"SELECT COUNT(*) FROM {table}")
         stats[table] = cur.fetchone()[0]
     conn.close()
-    return render_template("index.html", stats=stats) 
+    return stats
+
+@app.route("/")
+def home():
+    return render_template("index.html")
 
 def run_search(by, q):
     """Run the SQL search. Shared by every search route."""
@@ -156,7 +161,7 @@ def doctors():
 
 @app.route("/about")
 def about():
-    return render_template("about.html")
+    return render_template("about.html", stats=get_stats())
 
 if __name__=="__main__":
     app.run(debug=True)

@@ -13,6 +13,25 @@
     The prescribed drugs are enriched with data from two public life-science databases.
   </p>
 
+  <h4 class="mt-4">The database in numbers</h4>
+  <!-- Live counts from MySQL (get_stats() in app.py) -->
+  <div class="row row-cols-2 row-cols-md-4 g-2">
+    {% for label, value in [("Hospitals", stats.hospital),
+                            ("Endocrinologists", stats.endocrinologist),
+                            ("Nutritionists", stats.nutritionist),
+                            ("Patients", stats.patient),
+                            ("Prescriptions", stats.prescription),
+                            ("Drugs (PubChem)", stats.medication),
+                            ("Targets (ChEMBL)", stats.target)] %}
+    <div class="col">
+      <div class="stat-card">
+        <div class="stat-number">{{ value }}</div>
+        <div class="stat-label">{{ label }}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
   <h4 class="mt-4">Data sources</h4>
   <ul>
     <li><strong>PubChem</strong> (NCBI, USA): chemical data such as formula and molecular weight.</li>
@@ -39,8 +58,11 @@
     <a href="https://unsplash.com/photos/5NLCaz2wJXE" target="_blank">family by Jessica Rockowitz</a>.<br>
     Images from <a href="https://www.magnific.com" target="_blank">Magnific</a> (free license with attribution):
     <a href="https://www.magnific.com/free-photo/team-young-specialist-doctors-standing-corridor-hospital_7869339.htm" target="_blank">doctors in the corridor by senivpetro</a>,
-    <a href="https://www.magnific.com/free-photo/attractive-asian-woman-nurse-doctor-working-with-smiling-freshness-together-takecare-ill-old-senior-patient-hospital_25409194.htm" target="_blank">doctor and nurse by Lifestylememory</a> and
-    <a href="https://www.magnific.com/free-photo/clinical-reception-with-waiting-room-facility-lobby-registration-counter-used-patients-with-medical-appointments-empty-reception-desk-health-center-checkup-visits_32571000.htm" target="_blank">clinic reception by DC Studio</a>.
+    <a href="https://www.magnific.com/free-photo/attractive-asian-woman-nurse-doctor-working-with-smiling-freshness-together-takecare-ill-old-senior-patient-hospital_25409194.htm" target="_blank">doctor and nurse by Lifestylememory</a>,
+    <a href="https://www.magnific.com/free-photo/clinical-reception-with-waiting-room-facility-lobby-registration-counter-used-patients-with-medical-appointments-empty-reception-desk-health-center-checkup-visits_32571000.htm" target="_blank">clinic reception by DC Studio</a>,
+    <a href="https://www.magnific.com/free-photo/building_1242893.htm" target="_blank">building by evening_tao</a>,
+    <a href="https://www.magnific.com/free-photo/happy-female-doctor-giving-high-fie-little-boy-who-came-with-father-hospital_25566815.htm" target="_blank">doctor and child by Drazen Zigic</a> and
+    <a href="https://www.magnific.com/free-photo/doctor-with-stethoscope-hands-hospital-background_1202124.htm" target="_blank">doctor with stethoscope by snowing</a>.
   </p>
 
   <h4 class="mt-4">Contact</h4>
