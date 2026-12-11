@@ -25,12 +25,19 @@
   </section>
 
   <!-- Photo carousel: fade transition every 6 s (Bootstrap), slow zoom on the photo (style.css).
-       Photos (Unsplash License) are in static/img/; "position" chooses which part of the photo is shown. -->
+       Photos (Unsplash and Magnific, credits on the About page) are in static/img/;
+       "position" chooses which part of the photo is shown. -->
   {% set slides = [
        ("hero-1.jpg", "center 75%", "Your health is our priority",
-        "Endocrinologists and nutritionists working together in four hospitals."),
-       ("hero-2.jpg", "center 55%", "Caring for you and your family",
+        "Four hospitals in Madrid, Salamanca and Barcelona."),
+       ("hero-3.jpg", "center 30%", "Expert teams, by your side",
+        "Endocrinologists and nutritionists working together."),
+       ("hero-4.jpg", "center 20%", "We are with you, every step of the way",
         "Personalised care for diabetes, thyroid and metabolic conditions."),
+       ("hero-5.jpg", "center 50%", "Your health, well organised",
+        "Appointments, tests and prescriptions in one place."),
+       ("hero-2.jpg", "center 55%", "Caring for you and your family",
+        "Healthy habits start at home."),
      ] %}
   <div id="heroCarousel" class="carousel slide carousel-fade hero-carousel"
        data-bs-ride="carousel" data-bs-interval="6000">
