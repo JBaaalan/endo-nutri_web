@@ -28,7 +28,8 @@ def run_search(by, q):
     cur.execute(f"""
         SELECT pa.full_name AS patient, pa.diagnosis, e.full_name AS doctor,
                h.hospital_name, h.city,
-               m.medication_id, m.name AS medication, pr.dosage, m.pubchem_cid, m.medication_chembl_id
+               m.medication_id, COALESCE(m.name, pr.medication) AS medication,
+               pr.dosage, m.pubchem_cid, m.medication_chembl_id
         FROM patient pa
         LEFT JOIN endocrinologist e ON e.endocrinologist_id = pa.endocrinologist_id
         LEFT JOIN hospital h        ON h.hospital_id = e.hospital_id

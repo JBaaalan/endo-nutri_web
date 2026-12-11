@@ -30,7 +30,7 @@
         <td>
           {% if r.medication_id %}
             <a href="{{ url_for('drug_page', medication_id=r.medication_id) }}">{{ r.medication }}</a>
-          {% else %}–{% endif %}
+          {% else %}{{ r.medication or "–" }}{% endif %}
         </td>
         <td>{{ r.dosage or "–" }}</td>
         <td>
