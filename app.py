@@ -23,7 +23,7 @@ def get_stats():
 
 # Background photos (static/img/, credits on the About page): file and which part of the photo to show
 BACKGROUNDS = [("hero-1.jpg", "center 70%"), ("hero-7.jpg", "center 30%"), ("hero-3.jpg", "center 35%"),
-               ("hero-6.jpg", "center 45%"), ("hero-4.jpg", "center 30%"), ("hero-8.jpg", "center 45%"),
+               ("hero-9.jpg", "center 55%"), ("hero-6.jpg", "center 45%"), ("hero-4.jpg", "center 30%"), ("hero-8.jpg", "center 45%"),
                ("hero-5.jpg", "center 50%"), ("hero-2.jpg", "center 50%")]
 
 # Home page slideshow: photo + tagline shown on top of it

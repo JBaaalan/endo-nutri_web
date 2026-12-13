@@ -106,7 +106,7 @@ Requirements: Python 3, MySQL 8.
 | Endocrinologists / nutritionists | 13 / 8 |
 | Patients | 120 |
 | Prescriptions | 80 |
-| Drugs enriched from PubChem + ChEMBL / molecular targets | 3 / 4 |
+| Drugs enriched from PubChem + ChEMBL / molecular targets | 9 / 9 |
 
 The patients have typical endocrinology and nutrition diagnoses:
 - **Diabetes:** type 1, type 2, prediabetes, gestational diabetes
@@ -115,11 +115,25 @@ The patients have typical endocrinology and nutrition diagnoses:
 - **Bone:** osteoporosis
 
 Every patient also has a lab test and appointments, and nutrition patients have a diet plan.
-Drugs that are not enriched (e.g. insulin, enalapril) are stored as text in `prescription`.
+
+**Drugs.** Every prescribed drug is enriched with PubChem (structure, formula, weight, InChIKey) and
+ChEMBL (targets and mechanism of action), and has its own detail page:
+
+| Drug | Type | Target | Action |
+|---|---|---|---|
+| Metformin | small molecule | mitochondrial complex I, glycerol-3-phosphate dehydrogenase | inhibitor |
+| Levothyroxine | small molecule | thyroid hormone receptor | agonist |
+| Methimazole | small molecule | thyroid peroxidase | inhibitor |
+| Insulin glargine, insulin detemir | protein | insulin receptor | agonist |
+| Semaglutide | peptide | GLP-1 receptor | agonist |
+| Atorvastatin | small molecule | HMG-CoA reductase | inhibitor |
+| Enalapril | small molecule | angiotensin-converting enzyme | inhibitor |
+| Alendronic acid | small molecule | farnesyl pyrophosphate synthase | inhibitor |
 
 - `database/endo-nutri_dump.sql`: full dump (schema + all data). This is the file to restore.
-- `database/add_more_data.sql`: the script that added the extra fictional data to the first version.
-  It is already included in the dump: **do not run it after the dump.**
+- `database/add_more_data.sql` and `database/add_more_drugs.sql`: the scripts that added the extra fictional
+  patients and the 6 extra drugs to the first version. They are already included in the dump:
+  **do not run them after the dump.**
 - `database/web_user.sql`: creates the web user.
 
 **Security:**
@@ -131,7 +145,7 @@ Drugs that are not enriched (e.g. insulin, enalapril) are stored as text in `pre
 ```
 app.py               Flask routes and SQL queries
 config.example.py    Template for config.py (database connection)
-database/            Dump, extra-data script and web user script
+database/            Dump, extra-data scripts and web user script
 templates/           Jinja2 HTML: base.html (layout) + one file per page
 static/style.css     Custom styles (logo colours, photo slideshow, banner, tables)
 static/js/tables.js  Live filter and sortable columns
